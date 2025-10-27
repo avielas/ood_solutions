@@ -1,0 +1,75 @@
+@startuml
+title Parking Lot System - Full Class Diagram
+
+' ================= ENUM =================
+enum SpotType {
+    MOTORCYCLE
+    COMPACT
+    LARGE
+}
+
+' ================= ABSTRACT CLASS =================
+abstract class Vehicle {
+    - id: str
+    - color: str
+    + get_required_spots(): int
+    + can_fit(spot_type: SpotType): bool
+}
+
+' ================= VEHICLE TYPES =================
+class Motorcycle {
+    + get_required_spots(): int
+    + can_fit(spot_type: SpotType): bool
+}
+
+class Car {
+    + get_required_spots(): int
+    + can_fit(spot_type: SpotType): bool
+}
+
+class Bus {
+    + get_required_spots(): int
+    + can_fit(spot_type: SpotType): bool
+}
+
+Vehicle <|-- Motorcycle
+Vehicle <|-- Car
+Vehicle <|-- Bus
+
+
+' ================= SPOT =================
+class Spot {
+    - spot_id: str
+    - spot_type: SpotType
+    - is_empty: bool
+    - vehicle: Vehicle
+    + can_fit_vehicle(vehicle: Vehicle): bool
+    + park(vehicle: Vehicle): bool
+    + unpark(): void
+}
+
+
+' ================= LEVEL =================
+class Level {
+    - level_id: int
+    - spots: List[Spot]
+    + find_spot(vehicle: Vehicle): Spot
+    + park_vehicle(vehicle: Vehicle): bool
+    + free_spot(vehicle: Vehicle): void
+}
+
+
+' ================= PARKING LOT =================
+class ParkingLot {
+    - levels: List[Level]
+    + park(vehicle: Vehicle): bool
+    + unpark(vehicle: Vehicle): bool
+}
+
+
+' ================= RELATIONSHIPS =================
+Spot "*" --> "0..1" Vehicle
+Vehicle --> SpotType
+Level "1" o-- "*" Spot
+ParkingLot "1" o-- "*" Level
+@enduml

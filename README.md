@@ -1,0 +1,45 @@
+# Object-Oriented Design Solutions
+
+This repository contains solutions to common Object-Oriented Design (OOD) interview questions with complete implementations and UML diagrams.
+
+## 📋 Problems Solved
+
+### 1. [Parking Lot System](./parking_lot/)
+Design a parking lot system that supports multiple floors, different vehicle types, and parking spot management.
+
+**Key Features:**
+- Multi-floor support
+- Vehicle types: Car, Motorcycle, Bus
+- Park/unpark functionality
+- Availability tracking
+- Full lot detection
+
+## 🎯 Design Principles
+
+Each solution demonstrates core OOP principles:
+- **Inheritance** - Base classes with specialized implementations
+- **Encapsulation** - Data hiding and controlled access
+- **Abstraction** - Abstract classes and interfaces
+- **Composition** - Complex objects built from simpler ones
+
+## 📁 Structure
+
+```
+ood_solutions/
+├── parking_lot/          # Parking lot system
+│   ├── README.md         # Problem description & solution
+│   ├── *.py             # Python implementation
+│   └── *.puml           # UML diagrams
+└── README.md            # This file
+```
+
+## 🚀 Getting Started
+
+Each problem includes:
+- Problem statement
+- Solution approach
+- UML class diagrams
+- Complete Python implementation
+- Usage examples
+
+Navigate to individual folders for detailed solutions.

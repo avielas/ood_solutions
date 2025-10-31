@@ -35,9 +35,15 @@ def main():
     print("Motorcycle parked:", lot.park(moto))
     print("Bus parked:", lot.park(bus))
 
+    # Test duplicate parking prevention
+    print("Car parked again:", lot.park(car))  # Should be False
+
     # Unparking
     lot.unpark(car)
     print("Car unparked!")
+    
+    # Now car can be parked again
+    print("Car parked after unpark:", lot.park(car))  # Should be True
 
 
 if __name__ == "__main__":

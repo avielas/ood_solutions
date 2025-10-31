@@ -1,0 +1,58 @@
+@startuml Linux Find Command - Class Diagram
+
+abstract class FileFilter {
+    {abstract} +match(fullpath: str): bool
+}
+
+class FileFinder {
+    -_directory: str
+    -_filters: List[FileFilter]
+    +__init__(directory: str)
+    +add_filter(file_filter: FileFilter): void
+    +find_files(): List[str]
+}
+
+class SizeFilter {
+    -_size_in_bytes: int
+    +__init__(size_in_bytes: int)
+    +match(fullpath: str): bool
+}
+
+class ExtensionFilter {
+    -_extension: str
+    +__init__(extension: str)
+    +match(fullpath: str): bool
+}
+
+class NamePatternFilter {
+    -pattern: Pattern
+    +__init__(pattern: str)
+    +match(file_path: str): bool
+}
+
+class ModificationTimeFilter {
+    -days: int
+    +__init__(days: int)
+    +match(file_path: str): bool
+}
+
+FileFilter <|-- SizeFilter
+FileFilter <|-- ExtensionFilter
+FileFilter <|-- NamePatternFilter
+FileFilter <|-- ModificationTimeFilter
+
+FileFinder o--> "0..*" FileFilter : uses
+
+note right of FileFilter
+    Strategy Pattern:
+    Define family of algorithms,
+    encapsulate each one,
+    make them interchangeable
+end note
+
+note bottom of FileFinder
+    Applies all filters using AND logic:
+    all(filter.match(path) for filter in filters)
+end note
+
+@enduml

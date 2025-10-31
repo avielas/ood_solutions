@@ -32,9 +32,17 @@ Keep in mind that the above are just 2 uses cases and that the library should be
 
 ## Solution
 
-### Design
+### UML Class Diagram
 
-**Core Classes:**
+See [class_diagram.puml](class_diagram.puml) for the complete class diagram.
+
+**Key Relationships:**
+- FileFilter is the abstract base class
+- Four concrete filters inherit from FileFilter
+- FileFinder aggregates multiple FileFilter instances (0..*)
+- Strategy Pattern: Filters are interchangeable algorithms
+
+### Core Classes
 
 1. **FileFilter (Abstract Base Class)**
    - Abstract method: `match(fullpath: str) -> bool`
@@ -124,12 +132,17 @@ class PermissionFilter(FileFilter):
         return os.stat(fullpath).st_mode & self._mode
 ```
 
-### Files
+### Project Structure
 
-- `file_filter.py` - Abstract base class
-- `file_finder.py` - Main finder implementation
-- `size_filter.py` - Size-based filter
-- `extension_filter.py` - Extension-based filter
-- `name_pattern_filter.py` - Regex pattern filter
-- `modification_time_filter.py` - Modification time filter
-- `main.py` - Usage examples
+```
+linux_find_command/
+├── file_filter.py              # Abstract base class
+├── file_finder.py              # Main finder implementation
+├── size_filter.py              # Size-based filter
+├── extension_filter.py         # Extension-based filter
+├── name_pattern_filter.py      # Regex pattern filter
+├── modification_time_filter.py # Modification time filter
+├── main.py                     # Usage examples
+├── class_diagram.puml          # UML class diagram
+└── README.md                   # This file
+```

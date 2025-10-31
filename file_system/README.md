@@ -1,5 +1,27 @@
 # File System Design
 
+## Problem Statement
+
+Design an in-memory file system that supports standard file and directory operations.
+
+### Requirements
+
+1. Support creating and deleting files and directories
+2. Implement read and write operations for file content
+3. List contents of directories
+4. Search for files by extension
+5. Check if files/directories exist
+6. Handle path resolution (absolute paths, `./`, `../`)
+7. Use Singleton pattern for the file system instance
+
+### Tasks
+
+1. Design the classes and relationships
+2. Implement the core functionality
+3. Demonstrate usage with examples
+
+## Solution
+
 An in-memory file system implementation demonstrating object-oriented design principles.
 
 ## Features

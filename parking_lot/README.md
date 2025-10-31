@@ -1,5 +1,27 @@
 # Parking Lot System Design
 
+## Problem Statement
+
+Design a parking lot system that can handle multiple floors and different types of vehicles.
+
+### Requirements
+
+1. The parking lot should support multiple floors
+2. Support different vehicle types: Car, Motorcycle, Bus
+3. Different parking spot sizes: Motorcycle, Compact, Large
+4. Implement park and unpark operations
+5. Track availability of parking spots
+6. Prevent parking the same vehicle twice
+7. Vehicles should only fit in appropriate spot sizes
+
+### Tasks
+
+1. Design the classes and relationships
+2. Implement the core functionality
+3. Demonstrate usage with examples
+
+## Solution
+
 A multi-level parking lot system demonstrating object-oriented design principles.
 
 ## Features

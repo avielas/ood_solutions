@@ -14,6 +14,17 @@ Design a parking lot system that supports multiple floors, different vehicle typ
 - Availability tracking
 - Full lot detection
 
+### 2. [File System](./file_system/)
+Design an in-memory file system with file and directory operations.
+
+**Key Features:**
+- Create/delete files and directories
+- Read/write file content
+- List directory contents
+- Search files by extension
+- Path resolution (absolute, relative)
+- Singleton pattern
+
 ## 🎯 Design Principles
 
 Each solution demonstrates core OOP principles:
@@ -30,6 +41,9 @@ ood_solutions/
 │   ├── README.md         # Problem description & solution
 │   ├── *.py             # Python implementation
 │   └── *.puml           # UML diagrams
+├── file_system/          # File system design
+│   ├── README.md         # Problem description & solution
+│   └── *.py             # Python implementation
 └── README.md            # This file
 ```
 

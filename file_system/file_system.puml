@@ -1,0 +1,69 @@
+@startuml File System Class Diagram
+
+abstract class Entry {
+  - _fullpath: str
+  - _permissions: str
+  - _created_at: float
+  - _modified_at: float
+  + __init__(fullpath: str)
+  + {abstract} calculate_size(): int
+  + permissions: str {property}
+  + fullpath: str {property}
+  + modified_at: float {property}
+}
+
+class File {
+  - _extension: str
+  - _text: str
+  + __init__(fullpath: str, extension: str, text: str)
+  + write(data: str): void
+  + read(): str
+  + calculate_size(): int
+  + extension: str {property}
+}
+
+class Directory {
+  - entries: Dict[str, Entry]
+  + __init__(fullpath: str)
+  + add_entry(name: str, entry: Entry): void
+  + remove_entry(name: str): bool
+  + get_entry(name: str): Optional[Entry]
+  + list_entries(): List[str]
+  + calculate_size(): int
+}
+
+class FileSystem {
+  - {static} _instance: FileSystem
+  - root: Directory
+  + {static} __new__(cls): FileSystem
+  - _resolve_path(fullpath: str): List[str]
+  - _navigate_to_parent(fullpath: str): tuple
+  + create_file(fullpath: str, text: str): bool
+  + create_directory(fullpath: str): bool
+  + remove_file(fullpath: str): bool
+  + remove_directory(fullpath: str): bool
+  + list_entries(fullpath: str): List[str]
+  + read_file(fullpath: str): Optional[str]
+  + write_file(fullpath: str, data: str): bool
+  + exists(fullpath: str): bool
+  + search_files_by_extension(extension: str, directory_path: str): List[str]
+}
+
+Entry <|-- File : extends
+Entry <|-- Directory : extends
+Directory o-- Entry : contains
+FileSystem --> Directory : manages
+FileSystem ..> File : creates
+
+note right of FileSystem
+  Singleton Pattern:
+  Only one instance exists
+end note
+
+note right of Directory
+  Composite Pattern:
+  Contains Entry objects
+  (files and subdirectories)
+end note
+
+@enduml

@@ -25,6 +25,28 @@ Design an in-memory file system with file and directory operations.
 - Path resolution (absolute, relative)
 - Singleton pattern
 
+### 3. [Elevator Control System](./elevator_system/)
+Design an elevator control system for a multi-floor building with efficient request handling.
+
+**Key Features:**
+- Multiple elevator management
+- Internal and external requests
+- Smart scheduling algorithm
+- State tracking (moving, stopped, maintenance)
+- Emergency stop functionality
+- Real-time status monitoring
+
+### 4. [Vending Machine](./vending_machine/)
+Design a vending machine with product management, payment processing, and state-based operations.
+
+**Key Features:**
+- Product inventory management
+- Multiple payment methods (cash, card)
+- State pattern for operation flow
+- Change calculation and return
+- Transaction cancellation
+- Out-of-stock handling
+
 ## 🎯 Design Principles
 
 Each solution demonstrates core OOP principles:
@@ -44,6 +66,14 @@ ood_solutions/
 ├── file_system/          # File system design
 │   ├── README.md         # Problem description & solution
 │   └── *.py             # Python implementation
+├── elevator_system/      # Elevator control system
+│   ├── README.md         # Problem description & solution
+│   ├── *.py             # Python implementation
+│   └── *.puml           # UML diagrams
+├── vending_machine/      # Vending machine system
+│   ├── README.md         # Problem description & solution
+│   ├── *.py             # Python implementation
+│   └── *.puml           # UML diagrams
 └── README.md            # This file
 ```
 

@@ -1,0 +1,68 @@
+@startuml Elevator Control System
+
+enum Direction {
+    UP
+    DOWN
+    IDLE
+}
+
+enum ElevatorState {
+    MOVING
+    STOPPED
+    MAINTENANCE
+}
+
+class Request {
+    - floor: int
+    - direction: Direction
+    + __init__(floor, direction)
+}
+
+class Elevator {
+    - id: int
+    - current_floor: int
+    - direction: Direction
+    - state: ElevatorState
+    - min_floor: int
+    - max_floor: int
+    - requests: Set[int]
+    - door_open: bool
+    + __init__(id, min_floor, max_floor)
+    + add_request(floor): bool
+    + has_requests(): bool
+    + process_current_floor(): bool
+    + open_door()
+    + close_door()
+    + move()
+    + emergency_stop()
+}
+
+class ElevatorController {
+    - elevators: List[Elevator]
+    + __init__(elevators)
+    + assign_request(floor, direction): Elevator
+    + move_all()
+}
+
+class Building {
+    - num_floors: int
+    - min_floor: int
+    - max_floor: int
+    - elevators: List[Elevator]
+    - controller: ElevatorController
+    + __init__(num_floors, num_elevators, min_floor)
+    + request_elevator(floor, direction): bool
+    + step()
+    + get_elevator_status(id): Dict
+    + get_all_status(): List[Dict]
+    + emergency_stop_all()
+}
+
+Building *-- "1" ElevatorController
+Building *-- "many" Elevator
+ElevatorController o-- "many" Elevator
+Elevator --> Direction
+Elevator --> ElevatorState
+Request --> Direction
+
+@enduml

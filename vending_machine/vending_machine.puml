@@ -1,0 +1,104 @@
+@startuml Vending Machine Class Diagram
+
+class VendingMachine {
+    - {static} _instance: VendingMachine
+    - inventory: Inventory
+    - cash_payment: CashPayment
+    - selected_product: str
+    - current_state: State
+    - idle_state: IdleState
+    - selection_state: SelectionState
+    - payment_state: PaymentState
+    - dispensing_state: DispensingState
+    + {static} get_instance(): VendingMachine
+    + set_state(state: State)
+    + add_product(name: str, price: float, quantity: int)
+    + select_product(product_name: str)
+    + insert_cash(amount: float)
+    + dispense()
+    + cancel()
+    + display_products()
+}
+
+class Product {
+    - name: str
+    - price: float
+    - quantity: int
+    + is_available(): bool
+    + decrease_quantity()
+    + increase_quantity(amount: int)
+}
+
+class Inventory {
+    - products: Dict[str, Product]
+    + add_product(name: str, price: float, quantity: int)
+    + get_product(name: str): Product
+    + is_available(name: str): bool
+    + dispense_product(name: str): bool
+    + list_products(): List[str]
+}
+
+abstract class Payment {
+    + {abstract} process_payment(amount: float): bool
+}
+
+class CashPayment {
+    - inserted_amount: float
+    + insert_cash(amount: float)
+    + process_payment(amount: float): bool
+    + get_change(amount: float): float
+    + return_cash(): float
+}
+
+class CardPayment {
+    - card_number: str
+    + process_payment(amount: float): bool
+}
+
+abstract class State {
+    + {abstract} select_product(machine, product_name: str)
+    + {abstract} insert_money(machine, amount: float)
+    + {abstract} dispense(machine)
+    + {abstract} cancel(machine)
+}
+
+class IdleState {
+    + select_product(machine, product_name: str)
+    + insert_money(machine, amount: float)
+    + dispense(machine)
+    + cancel(machine)
+}
+
+class SelectionState {
+    + select_product(machine, product_name: str)
+    + insert_money(machine, amount: float)
+    + dispense(machine)
+    + cancel(machine)
+}
+
+class PaymentState {
+    + select_product(machine, product_name: str)
+    + insert_money(machine, amount: float)
+    + dispense(machine)
+    + cancel(machine)
+}
+
+class DispensingState {
+    + select_product(machine, product_name: str)
+    + insert_money(machine, amount: float)
+    + dispense(machine)
+    + cancel(machine)
+}
+
+VendingMachine "1" *-- "1" Inventory
+VendingMachine "1" *-- "1" CashPayment
+VendingMachine "1" o-- "1" State
+Inventory "1" *-- "*" Product
+Payment <|-- CashPayment
+Payment <|-- CardPayment
+State <|-- IdleState
+State <|-- SelectionState
+State <|-- PaymentState
+State <|-- DispensingState
+
+@enduml

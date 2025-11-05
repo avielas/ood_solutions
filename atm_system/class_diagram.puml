@@ -1,0 +1,96 @@
+@startuml ATM System
+
+abstract class Account {
+    - account_number: str
+    - _pin: str
+    - _balance: float
+    - transactions: List[Transaction]
+    - failed_attempts: int
+    - is_locked: bool
+    + verify_pin(pin: str): bool
+    + get_balance(): float
+    + deposit(amount: float): bool
+    + withdraw(amount: float): bool
+    + transfer(amount: float, to_account: Account): bool
+    # {abstract} _can_withdraw(amount: float): bool
+}
+
+class CheckingAccount {
+    - daily_withdrawal_limit: float
+    - daily_withdrawn: float
+    + reset_daily_limit(): void
+}
+
+class SavingsAccount {
+    - withdrawal_limit: int
+    - withdrawals_this_month: int
+    + reset_monthly_limit(): void
+}
+
+class Transaction {
+    - transaction_type: str
+    - amount: float
+    - balance: float
+    - timestamp: datetime
+}
+
+class Bank {
+    - accounts: Dict[str, Account]
+    + create_account(account_number: str, pin: str, type: str, balance: float): Account
+    + get_account(account_number: str): Account
+    + authenticate(account_number: str, pin: str): Account
+}
+
+class CashDispenser {
+    - denominations: Dict[int, int]
+    + has_cash(amount: float): bool
+    + dispense_cash(amount: float): Dict[int, int]
+    + add_cash(denomination: int, count: int): void
+    + get_total_cash(): float
+}
+
+abstract class ATMState {
+    + {abstract} insert_card(atm: ATM, card_number: str): str
+    + {abstract} enter_pin(atm: ATM, pin: str): str
+    + {abstract} execute_transaction(atm: ATM, type: str, amount: float, to_account: str): str
+    + {abstract} eject_card(atm: ATM): str
+}
+
+class IdleState {
+}
+
+class CardInsertedState {
+}
+
+class AuthenticatedState {
+}
+
+class ATM {
+    - {static} _instance: ATM
+    - bank: Bank
+    - cash_dispenser: CashDispenser
+    - current_state: ATMState
+    - current_card: str
+    - current_account: Account
+    + {static} get_instance(): ATM
+    + insert_card(card_number: str): str
+    + enter_pin(pin: str): str
+    + check_balance(): str
+    + withdraw(amount: float): str
+    + deposit(amount: float): str
+    + transfer(amount: float, to_account: str): str
+    + eject_card(): str
+}
+
+Account <|-- CheckingAccount
+Account <|-- SavingsAccount
+Account "1" *-- "many" Transaction
+Bank "1" o-- "many" Account
+ATM "1" *-- "1" Bank
+ATM "1" *-- "1" CashDispenser
+ATM "1" o-- "1" ATMState
+ATMState <|-- IdleState
+ATMState <|-- CardInsertedState
+ATMState <|-- AuthenticatedState
+
+@enduml

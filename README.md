@@ -47,6 +47,30 @@ Design a vending machine with product management, payment processing, and state-
 - Transaction cancellation
 - Out-of-stock handling
 
+### 5. [ATM System](./atm_system/)
+Design an ATM (Automated Teller Machine) with secure authentication and banking operations.
+
+**Key Features:**
+- Card and PIN authentication
+- Multiple account types (Checking, Savings)
+- Cash withdrawal with denomination management
+- Deposit and transfer operations
+- Daily withdrawal limits
+- Transaction history
+- Cash inventory tracking
+
+### 6. [Library Management System](./library_system/)
+Design a library management system for book borrowing, member management, and catalog operations.
+
+**Key Features:**
+- Book catalog with search functionality
+- Member registration and management
+- Borrow/return operations
+- Due date tracking and fines
+- Multiple copies of books
+- Book reservation
+- Transaction history
+
 ## 🎯 Design Principles
 
 Each solution demonstrates core OOP principles:
@@ -71,6 +95,14 @@ ood_solutions/
 │   ├── *.py             # Python implementation
 │   └── *.puml           # UML diagrams
 ├── vending_machine/      # Vending machine system
+│   ├── README.md         # Problem description & solution
+│   ├── *.py             # Python implementation
+│   └── *.puml           # UML diagrams
+├── atm_system/           # ATM system
+│   ├── README.md         # Problem description & solution
+│   ├── *.py             # Python implementation
+│   └── *.puml           # UML diagrams
+├── library_system/       # Library management system
 │   ├── README.md         # Problem description & solution
 │   ├── *.py             # Python implementation
 │   └── *.puml           # UML diagrams

@@ -1,0 +1,111 @@
+@startuml Library Management System
+
+class Book {
+    - isbn: str
+    - title: str
+    - author: str
+    - category: str
+    - publication_date: date
+    + get_details(): str
+}
+
+class BookItem {
+    - barcode: str
+    - book: Book
+    - status: BookStatus
+    - borrowed_by: Member
+    - due_date: datetime
+    + is_available(): bool
+    + checkout(member: Member): bool
+    + return_item(): bool
+}
+
+enum BookStatus {
+    AVAILABLE
+    BORROWED
+    RESERVED
+    LOST
+}
+
+abstract class User {
+    - user_id: str
+    - name: str
+    - email: str
+    + get_info(): str
+}
+
+class Member {
+    - borrowed_items: List[BookItem]
+    - fines: List[Fine]
+    - max_books: int
+    + can_borrow(): bool
+    + get_total_fines(): float
+    + borrow_book(item: BookItem): bool
+    + return_book(item: BookItem): bool
+}
+
+class Librarian {
+    + add_book(book: Book): bool
+    + remove_book(isbn: str): bool
+    + register_member(member: Member): bool
+}
+
+class Transaction {
+    - transaction_id: str
+    - book_item: BookItem
+    - member: Member
+    - transaction_type: str
+    - transaction_date: datetime
+    - due_date: datetime
+}
+
+class Fine {
+    - fine_id: str
+    - member: Member
+    - amount: float
+    - reason: str
+    - is_paid: bool
+    + calculate_fine(days_overdue: int): float
+    + pay(): bool
+}
+
+class Catalog {
+    - books: Dict[str, Book]
+    - book_items: Dict[str, BookItem]
+    + add_book(book: Book): bool
+    + search_by_title(title: str): List[Book]
+    + search_by_author(author: str): List[Book]
+    + search_by_isbn(isbn: str): Book
+    + get_available_items(isbn: str): List[BookItem]
+}
+
+class Library {
+    - {static} _instance: Library
+    - catalog: Catalog
+    - members: Dict[str, Member]
+    - librarians: Dict[str, Librarian]
+    - transactions: List[Transaction]
+    + {static} get_instance(): Library
+    + add_book(title: str, author: str, isbn: str, category: str): Book
+    + register_member(id: str, name: str, email: str): Member
+    + checkout_book(member_id: str, barcode: str): str
+    + return_book(barcode: str): str
+    + search_books(query: str): List[Book]
+}
+
+User <|-- Member
+User <|-- Librarian
+Book "1" -- "many" BookItem
+BookItem -- BookStatus
+Member "1" -- "many" BookItem : borrows
+Member "1" -- "many" Fine
+Transaction -- BookItem
+Transaction -- Member
+Library "1" *-- "1" Catalog
+Library "1" o-- "many" Member
+Library "1" o-- "many" Librarian
+Library "1" *-- "many" Transaction
+Catalog "1" o-- "many" Book
+Catalog "1" o-- "many" BookItem
+
+@enduml
